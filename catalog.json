@@ -1,9 +1,9 @@
 [
   {
-    "id": "001",
     "name": "필립스 보이는 에어프라이어",
-    "benefit": "조리 중 음식 상태를 눈으로 확인",
     "link": "https://link.coupang.com/a/jhIXO0ZcXY",
-    "date": "2026-12-08"
+    "benefit": "조리 중 음식 상태를 눈으로 확인",
+    "date": "2026-12-08",
+    "id": "001"
   }
 ]
