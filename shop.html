@@ -11,6 +11,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-syste
 main{max-width:620px;margin:auto;padding:0 0 48px}
 header{text-align:center;padding:40px 20px 18px}
 .logo{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 30% 25%,#2a2620,#121212);border:1px solid #4a3f2a;box-shadow:0 0 0 4px #0b0b0c,0 0 0 5px #3a3122}
+.logo{overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover;display:block}
 .eyebrow{letter-spacing:.32em;font-size:11px;color:var(--gold);font-weight:600}
 h1{font-size:28px;margin:6px 0 4px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{color:var(--sub);margin:0}
@@ -42,7 +43,7 @@ footer{text-align:center;color:#5d5850;font-size:11px;letter-spacing:.3em;margin
 <body>
 <main>
   <header>
-    <div class="logo">🐧</div>
+    <div class="logo"><img src="/logo.jpg" alt="쇼핑펭귄" width="84" height="84"></div>
     <div class="eyebrow">SHOPPING PENGUIN</div>
     <h1>쇼핑펭귄</h1>
     <p class="tag">매일 발견하는 똑똑한 쇼핑템</p>
