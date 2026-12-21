@@ -57,6 +57,7 @@ footer{text-align:center;color:#5d5850;font-size:11px;letter-spacing:.3em;margin
 </main>
 <script>
 const pad=n=>String(n).padStart(3,"0");
+const norm=i=>{const m=String(i).trim().match(/^0*(\d+)(.*)$/);return m?pad(m[1])+m[2].toLowerCase():String(i)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let items=[],byId={};
 function card(p){
@@ -76,11 +77,11 @@ async function load(){
     fetch("thumbs/list.json"+v).then(r=>r.json()).catch(()=>[])
   ]);
   const has=new Set(th);
-  items=cat.map(p=>({...p,id:pad(parseInt(p.id,10)),thumb:has.has(pad(parseInt(p.id,10)))})).sort((a,b)=>b.id.localeCompare(a.id));
+  items=cat.map(p=>({...p,id:norm(p.id),thumb:has.has(norm(p.id))})).sort((a,b)=>b.id.localeCompare(a.id));
   items.forEach(p=>byId[p.id]=p);
   let html="";
   for(const s of tags.stores||[]){
-    const list=s.ids.map(i=>byId[pad(parseInt(i,10))]).filter(Boolean).sort((a,b)=>b.id.localeCompare(a.id));
+    const list=s.ids.map(i=>byId[norm(i)]).filter(Boolean).sort((a,b)=>b.id.localeCompare(a.id));
     html+=section(s.name,list.length+"개",list);
   }
   const bands={};
@@ -101,8 +102,8 @@ document.getElementById("q").addEventListener("input",e=>{
   const res=document.getElementById("results"),sec=document.getElementById("sections");
   if(!q){res.hidden=true;sec.hidden=false;return}
   const num=/^\d+$/.test(q)?pad(parseInt(q,10)):null;
-  const list=items.filter(p=>(num&&p.id===num)||p.id.includes(q)||p.name.toLowerCase().includes(q)||(p.benefit||"").toLowerCase().includes(q));
-  list.sort((a,b)=>(b.id===num)-(a.id===num));
+  const list=items.filter(p=>(num&&p.id.startsWith(num))||p.id.includes(q)||p.name.toLowerCase().includes(q)||(p.benefit||"").toLowerCase().includes(q));
+  list.sort((a,b)=>(b.id.startsWith(num||"~"))-(a.id.startsWith(num||"~"))||a.id.localeCompare(b.id));
   res.innerHTML=`<section><div class="head"><h2>검색 결과<span>${list.length}개</span></h2></div>`+(list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<p class="empty">찾는 상품이 없어요</p>`)+`</section>`;
   res.hidden=false;sec.hidden=true;
 });
